@@ -69,6 +69,8 @@ Basically you have to take the minimum XWiki version you want to support, say ``
 * the second time you add the ``-1`` suffix, i.e. ``14.10.15-1``
 * from then on you increase the number after the dash, i.e ``14.10.15-2``
 
+To choose which version to use as parent of your extension, see [Choosing the Parent POM version](https://www.xwiki.org/xwiki/bin/view/Documentation/DevGuide/Tutorials/CreatingExtensions/#HChoosingtheParentPOMversion).
+
 You can then use `${commons.version}`, `${rendering.version}` or `${platform.version}` depending on where you dependency come from as in:
 
 ```xml
