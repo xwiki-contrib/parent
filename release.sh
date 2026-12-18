@@ -21,7 +21,16 @@
 # ---------------------------------------------------------------------------
 
 # Make sure we're up to date with what's on the server
-git pull --rebase
+git pull --rebase || exit 1
+
+# Make sure the release commit and tag can be pushed before deploying anything: once the poms are on the Maven
+# repository, the version is released and cannot be redone, so a failing push would leave a release missing from git.
+# A dry run push still asks the server for write access, without sending anything.
+currentBranch=$(git symbolic-ref --short HEAD) || exit 1
+if ! git push --dry-run origin "HEAD:${currentBranch}"; then
+  echo -e "\033[0;31mYou are not allowed to push to the ${currentBranch} branch of $(git remote get-url origin), stopping before releasing anything.\033[0m"
+  exit 1
+fi
 
 # Collect the modules.
 modules=()
@@ -172,5 +181,4 @@ tag_all
 deploy_all
 
 echo -e "\033[0;32m Push changes and tag\033[0"
-git push --tags
-git push
+git push origin "HEAD:${currentBranch}" "refs/tags/${currentFolderName}-${VERSION}"
